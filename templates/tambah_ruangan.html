@@ -1,0 +1,90 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Ruangan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Tambah Ruangan</h1>
+            </div>
+
+            <div class="header-image">
+                <img src="{{ url_for('static', filename='img/ruangan.png') }}" alt="">
+            </div>
+        </div>
+
+        <div class="top-bar">
+            <div class="info">
+                Pastikan data ruangan sudah benar sebelum disimpan.
+            </div>
+
+            <a href="{{ url_for('ruangan') }}" class="my-button">
+                ← Kembali
+            </a>
+        </div>
+
+        <div class="form-box">
+            <h2>Form Tambah Ruangan</h2>
+
+           <form method="POST">
+
+                <div class="form-group">
+                    <label>Kode Ruangan</label>
+                    <input type="text" name="KodeRuangan" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Ruangan</label>
+                    <input type="text" name="NamaRuangan" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Jurusan</label>
+                    <select name="KodeJurusan" required>
+                        <option value="">-- Pilih Jurusan --</option>
+                        {% for J in jurusan %}
+                        <option value="{{ J.Kode_Jurusan_Hail }}">
+                            {{ J.Nama_Jurusan_Hail }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Panjang Ruangan (m)</label>
+                    <input type="number" name="PanjangRuangan" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Lebar Ruangan (m)</label>
+                    <input type="number" name="LebarRuangan" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <input type="text" name="Keterangan">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="add-btn">Simpan</button>
+                    <a href="{{ url_for('ruangan') }}" class="reset-btn">Kembali</a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
+

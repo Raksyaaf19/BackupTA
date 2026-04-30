@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kembalikan Alat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'sidebar.html' %}
+    <div class="main">
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Kembalikan Alat</h1>
+                <p>Tandai alat sebagai sudah dikembalikan.</p>
+            </div>
+        </div>
+        <div class="top-bar">
+            <div class="info">Status akan berubah menjadi Dikembalikan.</div>
+            <a href="{{ url_for('peminjaman') }}" class="my-button">← Kembali</a>
+        </div>
+        <div class="form-box">
+            <h2>Form Pengembalian</h2>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Kode Peminjaman</label>
+                    <input type="text" value="{{ data.Kode_Pinjam_Hail }}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Alat</label>
+                    <input type="text" value="{{ data.Nama_Alat_Hail }}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Peminjam</label>
+                    <input type="text" value="{{ data.Nama_User }}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Pinjam</label>
+                    <input type="text" value="{{ data.Tanggal_Pinjam_Hail }}" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="Tanggal_Kembali_Hail">Tanggal Kembali</label>
+                    <input type="date" id="Tanggal_Kembali_Hail" name="Tanggal_Kembali_Hail" required>
+                </div>
+                <div class="form-group">
+                    <label for="Keterangan_Hail">Keterangan</label>
+                    <textarea id="Keterangan_Hail" name="Keterangan_Hail">{{ data.Keterangan_Hail or '' }}</textarea>
+                </div>
+                <button type="submit" class="submit-btn">Konfirmasi Pengembalian</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

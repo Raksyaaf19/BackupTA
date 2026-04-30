@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Ruangan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Data Ruangan</h1>
+            </div>
+
+            <div class="header-image">
+                <img src="{{ url_for('static', filename='img/ruangan.png') }}" alt="">
+            </div>
+        </div>
+
+        <div class="top-bar">
+
+            <form method="GET" action="{{ url_for('ruangan') }}" class="search-form">
+
+                <input type="text" name="kode" placeholder="Kode Ruangan..."
+                    value="{{ request.args.get('kode', '') }}">
+
+                <input type="text" name="nama" placeholder="Nama Ruangan..."
+                    value="{{ request.args.get('nama', '') }}">
+
+                <input type="text" name="jurusan" placeholder="Kode Jurusan..."
+                    value="{{ request.args.get('jurusan', '') }}">
+
+                <button type="submit">Cari</button>
+                <a href="{{ url_for('ruangan') }}" class="reset-btn">Reset</a>
+
+            </form>
+
+            <div class="info">
+                Total ruangan yang tersimpan: {{ Ruangan|length }}
+            </div>
+
+            {% if session['role'] == 'Admin' %}
+            <a href="{{ url_for('TambahRuangan') }}" class="add-btn">
+                + Tambah Data
+            </a>
+            {% endif %}
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="table-box">
+            <table>
+                <tr>
+                    <th>Kode</th>
+                    <th>Nama Ruangan</th>
+                    <th>Kode Jurusan</th>
+                    <th>Panjang Ruangan</th>
+                    <th>Lebar Ruangan</th>
+                    <th>Luas Ruangan</th>
+                    <th>Keterangan</th>
+
+                    {% if session['role'] != 'Admin' %}
+                    <th>Laporan</th>
+                    {% endif %}
+
+                    {% if session['role'] == 'Admin' %}
+                    <th>Aksi</th>
+                    {% endif %}
+                </tr>
+
+                {% for R in Ruangan %}
+                <tr>
+                    <td>{{ R.Kode_Ruangan_Hail }}</td>
+                    <td>{{ R.Nama_Ruangan_Hail }}</td>
+                    <td>{{ R.Kode_Jurusan_Hail }}</td>
+                    <td>{{ R.Panjang_Ruangan_Hail }}</td>
+                    <td>{{ R.Lebar_Ruangan_Hail }}</td>
+                    <td>{{ R.Luas_Ruangan_Hail }} m²</td>
+                    <td>{{ R.Keterangan_Hail }}</td>
+
+                    <td>
+                        {% if session['role'] == 'Admin' %}
+                        <div class="actions">
+                            <a class="edit"
+                               href="{{ url_for('UpdateRuangan', Kode_Ruangan_Hail=R.Kode_Ruangan_Hail) }}">
+                                Edit
+                            </a>
+
+                            <a class="delete"
+                               href="{{ url_for('HapusRuangan', Kode_Ruangan_Hail=R.Kode_Ruangan_Hail) }}"
+                               onclick="return confirm('Hapus Data Ruangan?')">
+                                Hapus
+                            </a>
+                        {% endif %}
+                            <a class="my-button"
+                                href="{{ url_for('laporan_ruangan', kode_ruangan=R.Kode_Ruangan_Hail) }}"
+                                target="_blank">
+                                Laporan
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

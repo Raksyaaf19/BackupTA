@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Inventaris</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header">
+            <h2>Selamat Datang, {{ user }}</h2>
+            <p>Role: {{ role }}</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/user.png') }}">
+                <h3>Total Pengguna</h3>
+                <p>{{ jumlah_pengguna or 0 }}</p>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/alat.png') }}">
+                <h3>Total Alat</h3>
+                <p>{{ jumlah_alat or 0 }}</p>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/ruangan.png') }}">
+                <h3>Total Ruangan</h3>
+                <p>{{ jumlah_ruangan or 0 }}</p>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/mebeler.png') }}">
+                <h3>Total Mebeler</h3>
+                <p>{{ jumlah_mebeler or 0 }}</p>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/ringan.png') }}">
+                <h3>Rusak Ringan</h3>
+                <p>{{ rusak_ringan or 0 }}</p>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/berat.png') }}">
+                <h3>Rusak Berat</h3>
+                <p>{{ rusak_berat or 0 }}</p>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/jurusan.png') }}">
+                <h3>Jumlah Jurusan</h3>
+                <p>{{ jumlah_jurusan or 0 }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

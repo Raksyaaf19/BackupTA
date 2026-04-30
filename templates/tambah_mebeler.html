@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Mebeler</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Tambah Mebeler</h1>
+                <p>Tambahkan data mebeler baru ke dalam sistem inventaris.</p>
+            </div>
+        </div>
+
+        <div class="form-box">
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label>Kode Mebeler</label>
+                    <input type="text" name="Kode_Mebeler_Hail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Mebeler</label>
+                    <input type="text" name="Nama_Mebeler_Hail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Jurusan</label>
+                    <select name="Kode_Jurusan_Hail" required>
+                        <option value="">-- Pilih Jurusan --</option>
+                        {% for J in jurusan %}
+                        <option value="{{ J.Kode_Jurusan_Hail }}">
+                            {{ J.Nama_Jurusan_Hail }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <input type="text" name="Keterangan_Hail">
+                </div>
+
+                <div class="form-group">
+                    <label>Gambar Mebeler</label>
+                    <input type="file" name="Gambar_Mebeler_Hail">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="add-btn">Simpan</button>
+                    <a href="{{ url_for('mebeler') }}" class="reset-btn">Kembali</a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Monitoring Kondisi Alat</h1>
+                <p>
+                    Pantau kondisi alat secara berkala oleh petugas.
+                </p>
+            </div>
+
+            <div class="header-image">
+                <img src="{{ url_for('static', filename='img/monitoring.png') }}" alt="">
+            </div>
+        </div>
+
+        <div class="top-bar">
+
+            <form method="GET" action="{{ url_for('monitoring') }}" class="search-form">
+
+                <input type="text" name="kode_monitoring" placeholder="Kode Monitoring..."
+                    value="{{ request.args.get('kode_monitoring', '') }}">
+
+                <input type="text" name="kode_alat" placeholder="Kode Alat..."
+                    value="{{ request.args.get('kode_alat', '') }}">
+
+                <input type="date" name="tanggal"
+                    value="{{ request.args.get('tanggal', '') }}">
+
+                <select name="kondisi">
+                    <option value="">Semua Kondisi</option>
+                    <option value="Baik" {% if request.args.get('kondisi') == 'Baik' %}selected{% endif %}>Baik</option>
+                    <option value="Rusak Ringan" {% if request.args.get('kondisi') == 'Rusak Ringan' %}selected{% endif %}>Rusak Ringan</option>
+                    <option value="Rusak Berat" {% if request.args.get('kondisi') == 'Rusak Berat' %}selected{% endif %}>Rusak Berat</option>
+                </select>
+
+                <button type="submit">Cari</button>
+                <a href="{{ url_for('monitoring') }}" class="reset-btn">Reset</a>
+
+            </form>
+
+            <div class="info">
+                Total data: {{ Monitoring|length }}
+            </div>
+
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="table-box">
+            <table>
+                <tr>
+                    <th>No</th>
+                    <th>Kode Monitoring</th>
+                    <th>Kode Alat</th>
+                    <th>Tanggal Cek</th>
+                    <th>Kondisi</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                </tr>
+
+                {% for M in Monitoring %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ M.Kode_Monitoring_Hail }}</td>
+                    <td>{{ M.Kode_Alat_Hail }}</td>
+                    <td>{{ M.Tanggal_Cek_Hail }}</td>
+
+                    <td>
+                        <span class="condition 
+                            {% if M.Kondisi_Hail == 'Baik' %}baik
+                            {% elif M.Kondisi_Hail == 'Rusak Ringan' %}ringan
+                            {% elif M.Kondisi_Hail == 'Rusak Berat' %}berat
+                            {% endif %}">
+                            {{ M.Kondisi_Hail }}
+                        </span>
+                        
+                        {% if M.Kondisi_Hail == 'Rusak Ringan' or M.Kondisi_Hail == 'Rusak Berat' %}
+                            <span style="font-size:0.8em;color:#856404;background:#fff3cd;padding:2px 8px;border-radius:999px;">Perlu Perbaikan</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ M.Keterangan_Hail or '-' }}</td>
+                    
+                    <td>
+                        <a href="{{ url_for('UbahKondisi', kode=M.Kode_Alat_Hail) }}" class="my-button">
+                            Ubah
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

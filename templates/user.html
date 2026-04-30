@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>User</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header">
+            <h2>Data User</h2>
+            <p>Kelola semua pengguna sistem</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/user.png') }}">
+                <h3>Total User</h3>
+                <p>{{ jumlah_user or 0 }}</p>
+            </div>
+        </div>
+
+        <div class="table-box">
+
+            <table>
+                <tr>
+                    <th>NIP</th>
+                    <th>Nama User</th>
+                    <th>Role</th>
+                    <th>Kode Jurusan</th>
+                    <th>Keterangan</th>
+                </tr>
+
+                {% for user in data_user %}
+                <tr>
+                    <td>{{ user.NIP_Hail }}</td>
+                    <td>{{ user.Nama_User_Hail }}</td>
+                    <td>{{ user.Role_Hail }}</td>
+                    <td>{{ user.Kode_Jurusan_Hail }}</td>
+                    <td>{{ user.Keterangan_Hail }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

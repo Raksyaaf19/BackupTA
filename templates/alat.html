@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Alat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Data Alat</h1>
+            </div>
+        </div>
+
+        <div class="top-bar">
+
+            <form method="GET" action="{{ url_for('index') }}" class="search-form">
+
+                <input type="text" name="kode" placeholder="Cari kode alat..."
+                    value="{{ request.args.get('kode', '') }}">
+
+                <input type="text" name="q" placeholder="Cari nama alat..."
+                    value="{{ request.args.get('q', '') }}">
+
+                <select name="status">
+                    <option value="">Semua Status</option>
+                    <option value="Aktif" {% if request.args.get('status') == 'Aktif' %}selected{% endif %}>Aktif</option>
+                    <option value="Tidak Aktif" {% if request.args.get('status') == 'Tidak Aktif' %}selected{% endif %}>Tidak Aktif</option>
+                </select>
+
+                <select name="kondisi">
+                    <option value="">Semua Kondisi</option>
+                    <option value="Baik" {% if request.args.get('kondisi') == 'Baik' %}selected{% endif %}>Baik</option>
+                    <option value="Rusak Ringan" {% if request.args.get('kondisi') == 'Rusak Ringan' %}selected{% endif %}>Rusak Ringan</option>
+                    <option value="Rusak Berat" {% if request.args.get('kondisi') == 'Rusak Berat' %}selected{% endif %}>Rusak Berat</option>
+                </select>
+
+                <select name="ruangan">
+                    <option value="">Semua Ruangan</option>
+                    {% for r in Ruangan %}
+                        <option value="{{ r.Kode_Ruangan_Hail }}"
+                            {% if request.args.get('ruangan') == r.Kode_Ruangan_Hail %}selected{% endif %}>
+                            {{ r.Nama_Ruangan_Hail }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <input type="text" name="mebeler" placeholder="Kode Mebeler..."
+                    value="{{ request.args.get('mebeler', '') }}">
+
+                <button type="submit">Cari</button>
+                <a href="{{ url_for('index') }}" class="reset-btn">Reset</a>
+
+            </form>
+
+            <div class="info">
+                Total alat yang tersimpan: {{ Alat|length }}
+            </div>
+
+            <a href="{{ url_for('TambahAlat') }}" class="add-btn">
+                + Tambah Alat
+            </a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="table-box">
+            <table>
+                <tr>
+                    <th>Kode Alat</th>
+                    <th>Nama Alat</th>
+                    <th>Spesifikasi</th>
+                    <th>Status</th>
+                    <th>Gambar</th>
+                    <th>Kondisi</th>
+                    <th>Sumber</th>
+                    <th>Kode Ruangan</th>
+                    <th>Kode Mebeler</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                </tr>
+
+                {% for A in Alat %}
+                <tr>
+                    <td>{{ A.Kode_Alat_Hail }}</td>
+                    <td>{{ A.Nama_Alat_Hail }}</td>
+                    <td>{{ A.Spesifikasi_Hail }}</td>
+                    <td>{{ A.Status_Aktif_Hail }}</td>
+
+                    <td>
+                        {% if A.Gambar_Alat_Hail %}
+                            <img class="data-img" src="{{ url_for('static', filename='uploads/' + A.Gambar_Alat_Hail) }}" alt="">
+                        {% else %}
+                            <img class="data-img" src="{{ url_for('static', filename='img/no-image.png') }}" alt="">
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="condition 
+                            {% if A.Kondisi_Hail == 'Baik' %}baik
+                            {% elif A.Kondisi_Hail == 'Rusak Ringan' %}ringan
+                            {% elif A.Kondisi_Hail == 'Rusak Berat' %}berat
+                            {% endif %}">
+                            {{ A.Kondisi_Hail }}
+                        </span>
+                    </td>
+
+                    <td>{{ A.Sumber_Alat_Hail }}</td>
+                    <td>{{ A.Kode_Ruangan_Hail or '-' }}</td>
+                    <td>{{ A.Kode_Mebeler_Hail or '-' }}</td>
+                    <td>{{ A.Keterangan_Hail }}</td>
+
+                    <td>
+                        <div class="actions">
+                            <a class="edit" href="{{ url_for('UpdateAlat', kode=A.Kode_Alat_Hail) }}">
+                                Edit
+                            </a>
+
+                            <a class="delete" href="{{ url_for('HapusAlat', kode=A.Kode_Alat_Hail) }}"
+                                onclick="return confirm('Yakin hapus data ini?')">
+                                Hapus
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

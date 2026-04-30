@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Jurusan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <!-- Header -->
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Data Jurusan</h1>
+                <p>Kelola data jurusan dalam sistem inventaris</p>
+            </div>
+        </div>
+
+        <!-- Card -->
+        <div class="cards">
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/ruangan.png') }}">
+                <h3>Total Jurusan</h3>
+                <p>{{ jumlah_jurusan or 0 }}</p>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-box">
+
+            <div class="top-bar">
+                <h2>Daftar Jurusan</h2>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kode Jurusan</th>
+                        <th>Nama Jurusan</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for j in Jurusan %}
+                    <tr>
+                        <td>{{ j.Kode_Jurusan_Hail }}</td>
+                        <td>{{ j.Nama_Jurusan_Hail }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

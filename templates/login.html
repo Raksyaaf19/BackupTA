@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Inventaris</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <!-- Bagian Kiri -->
+        <div class="login-left">
+
+            <div class="logo">
+                <img src="{{ url_for('static', filename='img/inventaris.png') }}" alt="Logo">
+            </div>
+
+            <h2>Login</h2>
+            <p class="subtitle">Masuk ke akun Anda</p>
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="input-group">
+                    <img class="input-icon"
+                        src="{{ url_for('static', filename='img/user.png') }}"
+                        alt="User">
+
+                    <input type="text"
+                        name="nip"
+                        placeholder="Masukkan NIP"
+                        required
+                        autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <img class="input-icon"
+                        src="{{ url_for('static', filename='img/padlock.png') }}"
+                        alt="Password">
+
+                    <input type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Masukkan Password"
+                        required
+                        autocomplete="off"
+                        onkeypress="if(event.key==='Enter'){this.form.submit();}">
+
+                    <span class="toggle-password" onclick="togglePassword()">
+                        👁️
+                    </span>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endwith %}
+
+                <button type="submit"
+                        class="login-btn"
+                        onclick="this.disabled=true; this.innerText='Loading...'; this.form.submit();">
+                    Login
+                </button>
+
+            </form>
+        </div>
+
+        <div class="login-right">
+
+            <h1>Sistem Inventaris Alat</h1>
+
+            <p>
+                Kelola data alat dengan lebih mudah, cepat, dan rapi.
+                Sistem ini membantu Anda mencatat, menambah, dan memantau
+                inventaris alat dalam satu tempat.
+            </p>
+
+            <div class="welcome-features">
+                <div>✓ Pendataan alat lebih teratur</div>
+                <div>✓ Mudah mencari dan memperbarui data</div>
+                <div>✓ Memantau alat masuk dan keluar</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+<script>
+function togglePassword() {
+    const input = document.getElementById("password");
+
+    if (input.type === "password") {
+        input.type = "text";
+    } else {
+        input.type = "password";
+    }
+}
+</script>
+</html>

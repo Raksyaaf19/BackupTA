@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Alat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'sidebar.html' %}
+    <div class="main">
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Ubah Kondisi Alat</h1>
+                <p>
+                    Perbarui kondisi alat. Data lama tetap tersimpan sebagai riwayat,
+                    dan kondisi terbaru akan tampil di halaman alat.
+                </p>
+            </div>
+            <div class="header-image">
+                <img src="{{ url_for('static', filename='img/monitoring.png') }}" alt="">
+            </div>
+        </div>
+        <div class="top-bar">
+            <div class="info">
+                Kondisi baru akan ditambahkan sebagai data monitoring terbaru.
+            </div>
+            <a href="{{ url_for('monitoring') }}" class="my-button">
+                ← Kembali
+            </a>
+        </div>
+        <div class="form-box">
+            <h2>Form Ubah Kondisi</h2>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Kode Alat</label>
+                    <input type="text" value="{{ kode }}" readonly>
+                    <input type="hidden" name="Kode_Alat_Hail" value="{{ kode }}">
+                </div>
+                {% if data %}
+                <div class="form-group">
+                    <label>Nama Alat</label>
+                    <input type="text" value="{{ data.Nama_Alat_Hail }}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Kondisi Saat Ini</label>
+                    <input type="text" value="{{ data.Kondisi_Hail }}" readonly>
+                </div>
+                {% endif %}
+                <div class="form-group">
+                    <label for="Kondisi_Hail">Kondisi Baru</label>
+                    <select id="Kondisi_Hail" name="Kondisi_Hail" required>
+                        <option value="">-- Pilih Kondisi --</option>
+                        <option value="Baik">Baik</option>
+                        <option value="Rusak Ringan">Rusak Ringan</option>
+                        <option value="Rusak Berat">Rusak Berat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="Keterangan_Hail">Keterangan</label>
+                    <textarea id="Keterangan_Hail" name="Keterangan_Hail"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    Simpan Kondisi Baru
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

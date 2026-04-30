@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penghancuran</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Data Penghancuran</h1>
+            </div>
+
+            <div class="header-image">
+                <img src="{{ url_for('static', filename='img/penghancuran.png') }}" alt="">
+            </div>
+        </div>
+
+        <div class="top-bar">
+
+            <form method="GET" action="{{ url_for('penghancuran') }}" class="search-form">
+                <input type="text" name="q" placeholder="Cari kode / alat / surat..."
+                    value="{{ request.args.get('q', '') }}">
+
+                <button type="submit">Search</button>
+                <a href="{{ url_for('penghancuran') }}" class="reset-btn">Reset</a>
+            </form>
+
+            <div class="info">
+                Total data: {{ Penghancuran|length }}
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="table-box">
+            <table>
+                <tr>
+                    <th>No</th>
+                    <th>Kode</th>
+                    <th>Kode Pengajuan</th>
+                    <th>Alat</th>
+                    <th>Tanggal</th>
+                    <th>No Surat</th>
+                    <th>File</th>
+                    <th>Pelaksana</th>
+                </tr>
+
+                {% for M in Penghancuran %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ M.Kode_Penghancuran_Hail }}</td>
+                    <td>{{ M.Kode_Pengajuan_Hail }}</td>
+                    <td>{{ M.Kode_Alat_Hail }}</td>
+                    <td>{{ M.Tanggal_Penghancuran_Hail }}</td>
+                    <td>{{ M.Nomor_Surat_Hail }}</td>
+
+                    <td>
+                        {% if M.File_Surat_Hail %}
+                            <a href="{{ url_for('static', filename=M.File_Surat_Hail) }}" target="_blank">
+                                Lihat File
+                            </a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>{{ M.NIP_Pelaksana_Hail }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

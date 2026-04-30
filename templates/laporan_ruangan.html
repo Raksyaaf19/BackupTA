@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kartu Inventaris {{ ruangan.Nama_Ruangan_Hail }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            background: #f0f0f0;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            margin: 30px auto;
+            padding: 20mm 20mm 20mm 20mm;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* KOP */
+        .kop img {
+            width: 100%;
+            height: auto;
+        }
+
+        .garis-kop {
+            border-top: 3px solid black;
+            margin-top: 6px;
+            margin-bottom: 14px;
+        }
+
+        /* JUDUL */
+        .judul {
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            text-decoration: underline;
+        }
+
+        /* TABEL */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+
+        thead tr {
+            background-color: #2d6a4f;
+            color: white;
+        }
+
+        th {
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 11px;
+            border: 1px solid #333;
+        }
+
+        td {
+            padding: 7px 6px;
+            border: 1px solid #333;
+            font-size: 11px;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        td:first-child {
+            text-align: center;
+        }
+
+        /* TANDA TANGAN */
+        .ttd {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .ttd-box {
+            text-align: center;
+            width: 200px;
+        }
+
+        .ttd-box p {
+            margin-bottom: 60px;
+        }
+
+        .ttd-box .nama {
+            font-weight: bold;
+            border-top: 1px solid black;
+            padding-top: 4px;
+            margin-bottom: 0;
+        }
+
+        /* TOMBOL (tidak ikut tercetak) */
+        .no-print {
+            width: 210mm;
+            margin: 0 auto 16px auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-cetak {
+            padding: 10px 24px;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-cetak:hover {
+            background: #1b4332;
+        }
+
+        .btn-kembali {
+            padding: 10px 24px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-kembali:hover {
+            background: #495057;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .page {
+                margin: 0;
+                box-shadow: none;
+                padding: 15mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print">
+        <button class="btn-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <a href="{{ url_for('ruangan') }}" class="btn-kembali">← Kembali</a>
+    </div>
+
+    <div class="page">
+
+        <div class="kop">
+            <img src="{{ url_for('static', filename='img/kop_laporan.jpg') }}" alt="Kop Surat">
+        </div> <br><br>
+
+        <div class="judul">
+            Kartu Inventaris Ruang {{ ruangan.Nama_Ruangan_Hail }}
+        </div> <br><br>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:5%">No</th>
+                    <th style="width:25%">Nama Barang</th>
+                    <th style="width:18%">Tanggal Pengadaan</th>
+                    <th style="width:32%">Spesifikasi</th>
+                    <th style="width:20%">Sumber</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in alat %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ a.Nama_Alat_Hail or '-' }}</td>
+                    <td>{{ a.Tanggal_Masuk_Hail or '-' }}</td>
+                    <td>{{ a.Spesifikasi_Hail or '-' }}</td>
+                    <td>{{ a.Sumber_Alat_Hail or '-' }}</td>
+                </tr>
+                {% endfor %}
+                {% if alat|length == 0 %}
+                <tr>
+                    <td colspan="5" style="text-align:center;color:#aaa;">
+                        Tidak ada alat di ruangan ini
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <div class="ttd">
+            <div class="ttd-box">
+                <p>WakaSapras,</p>
+                <p class="nama">{{ nama_waka }}</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

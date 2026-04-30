@@ -1,0 +1,120 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Alat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Tambah Data Alat</h1>
+                <p>
+                    Tambahkan data alat baru ke dalam sistem inventaris.
+                    Lengkapi informasi alat, lokasi, kondisi, dan gambar agar data lebih rapi.
+                </p>
+            </div>
+
+            <div class="header-image">
+                <img src="{{ url_for('static', filename='img/alat.png') }}" alt="">
+            </div>
+        </div>
+
+        <div class="top-bar">
+            <div class="info">
+                Isi seluruh data alat sebelum menyimpan.
+            </div>
+
+            <a href="{{ url_for('index') }}" class="my-button">
+                ← Kembali
+            </a>
+        </div>
+
+        <div class="form-box">
+            <h2>Form Tambah Alat</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="KodeAlat">Kode Alat</label>
+                    <input type="text" id="KodeAlat" name="KodeAlat" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="NamaAlat">Nama Alat</label>
+                    <input type="text" id="NamaAlat" name="NamaAlat" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="SpesifikasiAlat">Spesifikasi</label>
+                    <textarea id="SpesifikasiAlat" name="SpesifikasiAlat" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="GambarAlat">Gambar</label>
+                    <input type="file" id="GambarAlat" name="GambarAlat">
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="StatusAktif" required>
+                        <option value="Aktif">Aktif</option>
+                        <option value="Tidak Aktif">Tidak Aktif</option>
+                        <option value="Rusak">Rusak</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Masuk</label>
+                    <input type="date" name="TanggalMasuk" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Sumber Alat</label>
+                    <input type="text" name="SumberAlat">
+                </div>
+
+                <div class="form-group">
+                    <label for="LokasiRuangan">Ruangan</label>
+                    <select id="LokasiRuangan" name="LokasiRuangan" required>
+                        <option value="">-- Pilih Ruangan --</option>
+                        {% for R in Ruangan %}
+                            <option value="{{ R.Kode_Ruangan_Hail }}">{{ R.Nama_Ruangan_Hail }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="LokasiMebeler">Mebeler</label>
+                    <select id="LokasiMebeler" name="LokasiMebeler" required>
+                        <option value="">-- Pilih Mebeler --</option>
+                        {% for M in Mebeler %}
+                            <option value="{{ M.Kode_Mebeler_Hail }}">{{ M.Nama_Mebeler_Hail }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Keterangan">Keterangan</label>
+                    <textarea id="Keterangan" name="Keterangan"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Simpan Data
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
+

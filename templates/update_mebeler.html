@@ -1,0 +1,91 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Mebeler</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Edit Data Mebeler</h1>
+                <p>
+                    Perbarui data mebeler yang sudah tersimpan.
+                    Anda dapat mengubah nama mebeler dengan mudah.
+                </p>
+            </div>
+
+            <div class="header-image">
+                <img src="{{ url_for('static', filename='img/mebeler.png') }}" alt="">
+            </div>
+        </div>
+
+        <div class="top-bar">
+            <div class="info">
+                Pastikan perubahan data sudah benar sebelum disimpan.
+            </div>
+
+            <a href="{{ url_for('mebeler') }}" class="my-button">
+                ← Kembali
+            </a>
+        </div>
+
+        <div class="form-box">
+            <h2>Form Edit Mebeler</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="KodeMebeler">Kode Mebeler</label>
+                    <input type="text"
+                           id="KodeMebeler"
+                           value="{{ mebeler.Kode_Mebeler_Hail }}"
+                           readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="NamaMebeler">Nama Mebeler</label>
+                    <input type="text"
+                           id="NamaMebeler"
+                           name="NamaMebeler"
+                           value="{{ mebeler.Nama_Mebeler_Hail }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gambar Saat Ini</label>
+                    <br>
+
+                    {% if mebeler.Gambar_Mebeler_Hail %}
+                        <img src="{{ url_for('static', filename=mebeler.Gambar_Mebeler_Hail) }}"
+                            style="width:120px; height:120px; object-fit:cover; border-radius:12px;">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='img/no-image.png') }}"
+                            style="width:120px; height:120px; object-fit:cover; border-radius:12px;">
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="GambarMebeler">Ganti Gambar (opsional)</label>
+                    <input type="file" id="GambarMebeler" name="GambarMebeler" accept="image/*">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Update Data
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
+

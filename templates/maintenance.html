@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Maintenance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+{% include 'sidebar.html' %}
+
+<div class="main">
+
+    <div class="header-card">
+        <div class="header-text">
+            <h1>Maintenance Alat</h1>
+            <p>Riwayat perawatan dan perbaikan alat</p>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <img src="{{ url_for('static', filename='img/alat.png') }}">
+            <h3>Total Maintenance</h3>
+            <p>{{ jumlah_maintenance or 0 }}</p>
+        </div>
+    </div>
+
+    <div class="top-bar">
+        <div class="info">{{ jumlah_maintenance }} data maintenance</div>
+        <a href="{{ url_for('TambahMaintenance') }}" class="my-button">+ Tambah Maintenance</a>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Kode</th>
+                    <th>Alat</th>
+                    <th>Petugas</th>
+                    <th>Mulai</th>
+                    <th>Selesai</th>
+                    <th>Status</th>
+                    <th>Hasil</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for m in Maintenance %}
+                <tr>
+                    <td>{{ m.Kode_Maintenance_Hail }}</td>
+                    <td>{{ m.Nama_Alat_Hail }}</td>
+                    <td>{{ m.Nama_Petugas }}</td>
+
+                    <td>
+                        <span class="date-badge">
+                            {{ m.Tanggal_Mulai_Hail }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if m.Tanggal_Selesai_Hail %}
+                            <span class="date-badge">{{ m.Tanggal_Selesai_Hail }}</span>
+                        {% else %}
+                            <span class="condition" style="background:#f8d7da;color:#721c24;">Belum Pasti</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if m.Status_Hail == 'Proses' %}
+                            <span class="condition" style="background:#fff3cd;color:#856404;">
+                                {{ m.Status_Hail }}
+                            </span>
+                        {% elif m.Status_Hail == 'Selesai' %}
+                            <span class="condition" style="background:#d4edda;color:#155724;">
+                                {{ m.Status_Hail }}
+                            </span>
+                        {% else %}
+                            <span class="condition">
+                                {{ m.Status_Hail }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ m.Hasil_Maintenance_Hail or '-' }}</td>
+                    <td>
+                        {% if m.Status_Hail == 'Proses' %}
+                        <a href="{{ url_for('SelesaiMaintenance', kode=m.Kode_Maintenance_Hail) }}" class="my-button">
+                            Selesaikan
+                        </a>
+                        {% else %}
+                        <span style="color:#aaa;">Selesai</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

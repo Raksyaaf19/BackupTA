@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include 'sidebar.html' %}
+
+<div class="main">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+    
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <img src="{{ url_for('static', filename='img/user.png') }}" alt="User">
+
+            <div>
+                <h2>{{ user.Nama_Hail }}</h2>
+                <p>{{ user.Role_Hail }}</p>
+            </div>
+        </div>
+
+        <div class="profile-info">
+            <div class="info-row">
+                <span>NIP</span>
+                <strong>{{ user.NIP_Hail }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Role</span>
+                <strong>{{ user.Role_Hail }}</strong>
+            </div>
+
+            {% if user.Kode_Jurusan_Hail %}
+            <div class="info-row">
+                <span>Jurusan</span>
+                <strong>{{ user.Kode_Jurusan_Hail }}</strong>
+            </div>
+            {% endif %}
+        </div>
+
+        <a href="{{ url_for('ganti_password') }}" class="btn-password">
+            Ganti Password
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

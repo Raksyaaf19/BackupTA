@@ -1,0 +1,70 @@
+<div class="sidebar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='img/inventaris.png') }}" alt="Logo">
+    </div>
+
+    <h2>Inventaris</h2>
+
+    <div class="menu">
+        <a href="{{ url_for('dashboard') }}" class="{% if active_page == 'dashboard' %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/dashboard.png') }}">
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{{ url_for('index') }}" class="{% if active_page == 'alat' %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/alat.png') }}">
+            <span>Alat</span>
+        </a>
+
+        <a href="{{ url_for('ruangan') }}" class="{% if active_page == 'ruangan' %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/ruangan.png') }}">
+            <span>Ruangan</span>
+        </a>
+
+        <a href="{{ url_for('mebeler') }}" class="{% if active_page == 'mebeler' %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/mebeler.png') }}">
+            <span>Mebeler</span>
+        </a>
+
+        {% if session['role'] == 'Admin' %}
+        <a href="{{ url_for('users') }}" class="{% if active_page == 'users' %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/user.png') }}">
+            <span>Users</span>
+        </a>
+
+        <a href="/jurusan" class="{% if active_page == 'jurusan' %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/jurusan.png') }}">
+            <span>Jurusan</span>
+        </a>
+        {% endif %}
+
+        <a href="/monitoring" class="{% if active_page == 'monitoring' %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/monitoring.png') }}">
+            <span>Monitoring</span>
+        </a>
+
+        {% if session['role'] == 'Admin' %}
+        <a href="/maintenance" class="{% if active_page == 'maintenance' %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/maintenance.png') }}">
+            <span>Maintenance</span>
+        </a>
+        {% endif %}
+
+        <a href="/perpindahan" class="{% if active_page == 'perpindahan' %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/monitoring.png') }}">
+            <span>Perpindahan</span>
+        </a>
+
+        {% if session['role'] == 'Kejuruan|Umum' %}
+        <a href="/peminjaman" class="{% if active_page == 'peminjaman' %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/monitoring.png') }}">
+            <span>Peminjaman</span>
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}" class="logout" onclick="return confirm('Keluar dari web?')">
+            <img src="{{ url_for('static', filename='img/logout.png') }}">
+            <span>Logout</span>
+        </a>
+    </div>
+</div>

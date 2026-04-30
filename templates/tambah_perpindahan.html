@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Perpindahan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'sidebar.html' %}
+    <div class="main">
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Tambah Perpindahan</h1>
+                <p>Catat perpindahan alat ke ruangan lain.</p>
+            </div>
+        </div>
+        <div class="top-bar">
+            <div class="info">Ruangan alat akan otomatis terupdate.</div>
+            <a href="{{ url_for('perpindahan') }}" class="my-button">← Kembali</a>
+        </div>
+        <div class="form-box">
+            <h2>Form Tambah Perpindahan</h2>
+            <form method="POST">
+                <div class="form-group">
+                    <label for="Kode_Alat_Hail">Alat</label>
+                    <select id="Kode_Alat_Hail" name="Kode_Alat_Hail" required
+                        onchange="isiRuanganAsal(this)">
+                        <option value="">-- Pilih Alat --</option>
+                        {% for a in Alat %}
+                        <option value="{{ a.Kode_Alat_Hail }}"
+                            data-ruangan="{{ a.Kode_Ruangan_Hail }}"
+                            data-nama-ruangan="{{ a.Nama_Ruangan_Hail }}">
+                            {{ a.Kode_Alat_Hail }} - {{ a.Nama_Alat_Hail }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ruangan Asal</label>
+                    <input type="text" id="Nama_Ruangan_Asal" placeholder="Otomatis terisi" readonly>
+                    <input type="hidden" id="Ruangan_Asal_Hail" name="Ruangan_Asal_Hail">
+                </div>
+                <div class="form-group">
+                    <label for="Ruangan_Tujuan_Hail">Ruangan Tujuan</label>
+                    <select id="Ruangan_Tujuan_Hail" name="Ruangan_Tujuan_Hail" required>
+                        <option value="">-- Pilih Ruangan Tujuan --</option>
+                        {% for r in Ruangan %}
+                        <option value="{{ r.Kode_Ruangan_Hail }}">
+                            {{ r.Nama_Ruangan_Hail }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="Tanggal_Pindah_Hail">Tanggal Pindah</label>
+                    <input type="date" id="Tanggal_Pindah_Hail" name="Tanggal_Pindah_Hail" required>
+                </div>
+                <div class="form-group">
+                    <label for="NIP_Hail">Petugas</label>
+                    <select id="NIP_Hail" name="NIP_Hail" required>
+                        <option value="">-- Pilih Petugas --</option>
+                        {% for p in Petugas %}
+                        <option value="{{ p.NIP_Hail }}">
+                            {{ p.NIP_Hail }} - {{ p.Nama_User }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="Keterangan_Hail">Keterangan</label>
+                    <textarea id="Keterangan_Hail" name="Keterangan_Hail"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Simpan Perpindahan</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function isiRuanganAsal(select) {
+            const option = select.options[select.selectedIndex];
+            const kodeRuangan = option.getAttribute('data-ruangan');
+            const namaRuangan = option.getAttribute('data-nama-ruangan');
+            document.getElementById('Ruangan_Asal_Hail').value = kodeRuangan || '';
+            document.getElementById('Nama_Ruangan_Asal').value = namaRuangan || '';
+        }
+    </script>
+</body>
+</html>

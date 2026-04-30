@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mebeler</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Data Mebeler</h1>
+            </div>
+
+            <div class="header-image">
+                <img src="{{ url_for('static', filename='img/mebeler.png') }}" alt="">
+            </div>
+        </div>
+
+        <div class="top-bar">
+
+            <form method="GET" action="{{ url_for('mebeler') }}" class="search-form">
+                <input type="text" name="q" placeholder="Cari kode / nama mebeler..."
+                    value="{{ request.args.get('q', '') }}">
+
+                <button type="submit">Search</button>
+
+                <a href="{{ url_for('mebeler') }}" class="reset-btn">Reset</a>
+            </form>
+
+            <div class="info">
+                Total data mebeler: {{ Mebeler|length }}
+            </div>
+
+            {% if session['role'] == 'Admin' %}
+            <a href="{{ url_for('TambahMebeler') }}" class="add-btn">
+                + Tambah Data
+            </a>
+            {% endif %}
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="table-box">
+            <table>
+                <tr>
+                    <th>No</th>
+                    <th>Kode Mebeler</th>
+                    <th>Nama Mebeler</th>
+                    <th>Gambar Mebeler</th>
+                    
+                    {% if session['role'] == 'Admin' %}
+                    <th>Aksi</th>
+                    {% endif %}
+                </tr>
+
+                {% for M in Mebeler %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ M.Kode_Mebeler_Hail }}</td>
+                    <td>{{ M.Nama_Mebeler_Hail }}</td>
+
+                    <td>
+                        {% if M.Gambar_Mebeler_Hail %}
+                            <img src="{{ url_for('static', filename=M.Gambar_Mebeler_Hail) }}" width="60">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='img/no-image.png') }}" width="60">
+                        {% endif %}
+                    </td>
+
+                    {% if session['role'] == 'Admin' %}
+                    <td>
+                        <div class="actions">
+                            <a class="edit"
+                               href="{{ url_for('UpdateMebeler', Kode_Mebeler_Hail=M.Kode_Mebeler_Hail) }}">
+                                Edit
+                            </a>
+
+                            <a class="delete"
+                               href="{{ url_for('HapusMebeler', Kode_Mebeler_Hail=M.Kode_Mebeler_Hail) }}"
+                               onclick="return confirm('Hapus Data Mebeler?')">
+                                Hapus
+                            </a>
+                        </div>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Perpindahan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'sidebar.html' %}
+    <div class="main">
+        <div class="header-card">
+            <div class="header-text">
+                <h1>Perpindahan Alat</h1>
+                <p>Riwayat perpindahan alat antar ruangan</p>
+            </div>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/alat.png') }}">
+                <h3>Total Perpindahan</h3>
+                <p>{{ jumlah_perpindahan or 0 }}</p>
+            </div>
+        </div>
+        <div class="top-bar">
+            <div class="info">{{ jumlah_perpindahan }} data perpindahan</div>
+            <a href="{{ url_for('TambahPerpindahan') }}" class="my-button">+ Tambah Perpindahan</a>
+        </div>
+        <div class="table-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kode</th>
+                        <th>Alat</th>
+                        <th>Ruangan Asal</th>
+                        <th>Ruangan Tujuan</th>
+                        <th>Tanggal Pindah</th>
+                        <th>Petugas</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in Perpindahan %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ p.Kode_Pindah_Hail }}</td>
+                        <td>{{ p.Nama_Alat_Hail }}</td>
+                        <td>
+                            <span class="condition" style="background:#f8d7da;color:#721c24;">
+                                {{ p.Nama_Ruangan_Asal }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="condition" style="background:#d4edda;color:#155724;">
+                                {{ p.Nama_Ruangan_Tujuan }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="date-badge">{{ p.Tanggal_Pindah_Hail }}</span>
+                        </td>
+                        <td>{{ p.Nama_User }}</td>
+                        <td>{{ p.Keterangan_Hail or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
